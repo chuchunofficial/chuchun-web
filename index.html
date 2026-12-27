@@ -637,14 +637,14 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
  var gate=document.getElementById("cc-gate"),msg=document.getElementById("cc-msg"),btn=document.getElementById("cc-btn");
  var mode="login";
  function show(m,text){mode=m;gate.classList.add("on");msg.hidden=!text;msg.textContent=text||"";btn.disabled=false;btn.textContent=m==="denied"?"換一個帳號":"用 Google 登入"}
- function login(){btn.disabled=true;sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}})}
+ function login(){btn.disabled=true;sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(/[?&]test=1/.test(location.search)?location.search:""),queryParams:{prompt:"select_account"}}})}
  btn.onclick=function(){if(mode==="denied"){btn.disabled=true;sb.auth.signOut().then(login)}else login()};
  var ready=sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s)show("login");return s});
  function token(){return sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;return s?s.access_token:null})}
- function callApi(name,arg,then){
+ function callApi(name,arg,then,test,now){
   return ready.then(token).then(function(t){
    if(!t)return new Promise(function(){}); // 還沒登入：畫面停在登入頁，登入後會整頁重新載入
-   return fetch(SB_URL+"/functions/v1/api",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+t,apikey:SB_KEY},body:JSON.stringify({name:name,arg:arg,then:then||null})})
+   return fetch(SB_URL+"/functions/v1/api",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+t,apikey:SB_KEY},body:JSON.stringify({name:name,arg:arg,then:then||null,test:test===true,now:now||null})})
     .then(function(res){
      if(res.status===401){show("login");throw new Error("Authorization is required")}
      return res.json().then(function(j){
@@ -653,15 +653,15 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
       return j.out})})})}
  // 原本畫面用的 google.script.run.withSuccessHandler(a).withFailureHandler(b).api(...)
  function runner(ok,no){return{withSuccessHandler:function(f){return runner(f,no)},withFailureHandler:function(f){return runner(ok,f)},
-  api:function(name,arg,test,now,then){callApi(name,arg,then).then(function(r){ok&&ok(r)},function(e){no&&no(e)})}}}
+  api:function(name,arg,test,now,then){callApi(name,arg,then,test,now).then(function(r){ok&&ok(r)},function(e){no&&no(e)})}}}
  window.google={script:{run:runner(null,null)}};
 })();
 </script>
 <script>
 {
-const TEST=false;
+const QS_=new URLSearchParams(location.search),TEST=QS_.get("test")==="1";
 // 測試時鐘（只在測試網址 ?test=1&now=…）：從指定時間開始照常走
-const TEST_NOW="",T0=Date.now(),NOW0=TEST_NOW?Date.parse(TEST_NOW+":00+08:00"):0;
+const TEST_NOW=TEST&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(QS_.get("now")||"")?QS_.get("now"):"",T0=Date.now(),NOW0=TEST_NOW?Date.parse(TEST_NOW+":00+08:00"):0;
 const NOW=()=>new Date(NOW0?NOW0+(Date.now()-T0):Date.now());
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
