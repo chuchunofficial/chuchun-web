@@ -28,6 +28,7 @@
 --num:"Inter","Noto Sans TC",sans-serif;--sans:"Inter","Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--serif:"Songti TC","Noto Serif TC",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;background:#fff}
+html{overflow-x:hidden;overflow-x:clip} /* v17.1：iPhone 上只設 body 擋不住左右滑（body 的設定會被搬到整個視窗），html 也要設 */
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
 .dec{font-size:.62em;vertical-align:.45em;margin-left:1px}
@@ -210,7 +211,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:13px;color:var(--ink);font
 </style>
 <section class="dh" aria-labelledby="ttl">
  <div class="hd"><h1 id="ttl">出貨日</h1><div class="arr"><button id="prev" aria-label="前一天"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><button id="next" aria-label="後一天"><i class="ti ti-chevron-right" aria-hidden="true"></i></button><label class="dp" title="選日期"><i class="ti ti-calendar" aria-hidden="true"></i><input type="date" id="dpick" aria-label="選出貨日"></label></div></div>
-<style>.arr .dp{position:relative;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:18px;cursor:pointer}.arr .dp:hover{background:var(--pill)}.arr .dp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}#ttl{cursor:pointer}@media(max-width:759px){.arr .dp{width:40px;height:40px;font-size:20px}}</style>
+<style>.arr .dp{position:relative;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:18px;cursor:pointer;overflow:hidden}.arr .dp:hover{background:var(--pill)}.arr .dp input{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0;-webkit-appearance:none;appearance:none;opacity:0;cursor:pointer;border:0;padding:0} /* v17.1：iPhone 的日期欄位有自己的最小寬度，會撐出按鈕外、把整頁撐寬約 56px，造成可以左右滑 */
+input[type=date],input[type=time],input[type=datetime-local]{min-width:0;max-width:100%}#ttl{cursor:pointer}@media(max-width:759px){.arr .dp{width:40px;height:40px;font-size:20px}}</style>
  <p class="meta" id="meta"></p>
  <div class="pills">
   <button class="pl pri vb" id="copy"><i class="ti ti-copy" aria-hidden="true"></i>複製還要買的清單</button>
