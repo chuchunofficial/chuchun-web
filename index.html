@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js">
 <script>try{fetch("https://uetjpclhhgndanluynmv.supabase.co/functions/v1/api",{method:"OPTIONS"}).catch(function(){})}catch(e){}</script>
-<meta name="cc-build" content="c984d0ff9e7d">
-<script>(function(){var B="c984d0ff9e7d",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
+<meta name="cc-build" content="901ea7661105">
+<script>(function(){var B="901ea7661105",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
 <title>逐春採購統計</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600&display=swap">
@@ -30,6 +30,33 @@
 --num:"Inter","Noto Sans TC",sans-serif;--sans:"Inter","Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--serif:"Songti TC","Noto Serif TC",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;background:#fff}
+/* v19 紙本出貨單（A4）：平常看不到，按【列印】時只印這一塊 */
+#prt{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ body.printing{background:#fff!important;overflow:visible!important;height:auto!important}
+ body.printing>*:not(#prt){display:none!important}
+ body.printing #prt{display:block;width:210mm;padding:16mm 16mm 14mm;color:#1C1F24;font-size:11pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #prt .top{display:flex;justify-content:space-between;align-items:flex-end;padding:0;margin:0;border:0;background:none;position:static;height:auto}
+ #prt .wm{margin:0;padding:0;color:#0757C8;font-family:"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;font-weight:600;font-size:26pt;letter-spacing:.18em;line-height:1}
+ #prt .wm small{display:block;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-weight:500;font-size:7.5pt;letter-spacing:.42em;margin-top:5px}
+ #prt .doc{text-align:right}#prt .doc h1{margin:0 -.3em 0 0;font-size:17pt;font-weight:600;letter-spacing:.3em}#prt .doc p{margin:3px 0 0;font-size:9pt;color:#6B7079}
+ #prt .rule{border:0;border-top:1.6pt solid #0757C8;margin:10px 0 2px}#prt .rule2{border:0;border-top:.5pt solid #0757C8;margin:0 0 16px}
+ #prt .meta{display:grid;grid-template-columns:1.5fr 1fr;gap:0 14mm;margin-bottom:16px;align-items:start}
+ #prt .meta dl{margin:0;display:grid;grid-template-columns:5.2em 1fr;row-gap:5px;align-content:start}
+ #prt .meta dt{color:#6B7079;font-size:9pt;padding-top:2px}#prt .meta dd{margin:0;color:#1C1F24;font-size:11pt}#prt .meta .big{font-size:15pt;font-weight:600;line-height:1.25;color:#1C1F24}
+ #prt table{width:100%;border-collapse:collapse}
+ #prt th{font-size:8.5pt;color:#053E8F;font-weight:500;text-align:left;padding:6px 0;border-bottom:.8pt solid #1C1F24}
+ #prt td{padding:8px 0 7px;border-bottom:.5pt solid #D5D8DD;vertical-align:top}
+ #prt th.r,#prt td.r{text-align:right;font-variant-numeric:tabular-nums}#prt td small{display:block;font-size:8.5pt;color:#6B7079;margin-top:1px}
+ #prt .nm{font-weight:500}#prt tr.short td{color:#6B7079}#prt tr{break-inside:avoid}
+ #prt tfoot td{border-bottom:0;border-top:.8pt solid #1C1F24;padding-top:11px;font-weight:600}#prt tfoot .amt{font-size:16pt;line-height:1.1}
+ #prt tfoot tr.sub td{border-top:0;padding-top:2px;font-weight:400;font-size:9.5pt;color:#6B7079}
+ #prt .note{margin-top:14px;font-size:9pt;color:#6B7079;display:flex;justify-content:space-between;gap:8mm}
+ #prt .sign{margin-top:26mm;display:grid;grid-template-columns:1fr 1fr;gap:14mm;break-inside:avoid}
+ #prt .sign div{border-top:.5pt solid #1C1F24;padding-top:5px;font-size:9pt;color:#6B7079;min-height:16mm}#prt .sign b{display:block;color:#1C1F24;font-weight:500;font-size:10.5pt}
+ #prt .foot{margin-top:10mm;border-top:.5pt solid #0757C8;padding-top:7px;font-size:8.5pt;color:#6B7079;break-inside:avoid}#prt .foot b{color:#0757C8;font-weight:500}
+}
 html{overflow-x:hidden;overflow-x:clip} /* v17.1：iPhone 上只設 body 擋不住左右滑（body 的設定會被搬到整個視窗），html 也要設 */
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
@@ -586,7 +613,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
 <div class="drw" id="px" hidden role="dialog" aria-modal="true" aria-labelledby="px-t"><form id="pxf" novalidate>
  <header><div><h3 id="px-t"></h3><p id="px-sub"></p></div><button type="button" class="x" data-close aria-label="關閉"><i class="ti ti-x" aria-hidden="true"></i></button></header>
  <div class="fb" id="px-b"></div>
- <footer><p class="err" id="px-err" role="alert" style="margin-right:auto;align-self:center"></p><button type="button" class="ab" data-close id="px-no">取消</button><button type="submit" class="ab pri" id="px-ok"></button></footer>
+ <footer><p class="err" id="px-err" role="alert" style="margin-right:auto;align-self:center"></p><button type="button" class="ab sec" id="px-print" hidden><i class="ti ti-printer" aria-hidden="true"></i>列印</button><button type="button" class="ab" data-close id="px-no">取消</button><button type="submit" class="ab pri" id="px-ok"></button></footer>
 </form></div>
 <div class="drw" id="of" hidden role="dialog" aria-modal="true" aria-labelledby="of-t"><form id="ofm" novalidate>
  <header><div><h3 id="of-t">修改訂單</h3><p id="of-sub"></p></div><button type="button" class="x" data-close aria-label="關閉"><i class="ti ti-x" aria-hidden="true"></i></button></header>
@@ -599,6 +626,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
  </div>
  <footer><button type="button" class="ab" data-close>取消</button><button type="submit" class="ab pri" id="of-ok">儲存修改</button></footer>
 </form></div>
+<div id="prt" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="drw" id="drw" hidden role="dialog" aria-modal="true" aria-labelledby="f-t"><form id="pf" novalidate>
  <header><div><h3 id="f-t">登記進貨</h3><p id="f-sub"></p></div><button type="button" class="x" id="f-x" aria-label="關閉"><i class="ti ti-x" aria-hidden="true"></i></button></header>
@@ -899,7 +927,7 @@ $("steps").addEventListener("click",e=>{const b=e.target.closest("[data-step]");
 // 共用抽屜：save 回傳錯誤字串，或回傳一個會寫入的 async 函式
 let pxSave=null,pxLive=null;
 function pxDanger(on){const b=$("px-ok");b.classList.toggle("dg",!!on);b.classList.toggle("pri",!on)}
-function openPX(t,sub,body,ok,save){$("px-t").textContent=t;$("px-sub").textContent=sub;$("px-b").innerHTML=body;$("px-err").textContent="";
+function openPX(t,sub,body,ok,save){$("px-print").hidden=true;$("px-print").onclick=null;$("px-t").textContent=t;$("px-sub").textContent=sub;$("px-b").innerHTML=body;$("px-err").textContent="";
  $("px-ok").hidden=!ok;setBusy($("px-ok"),false);pxDanger(false);$("px-no").textContent=ok?"取消":"關閉";$("px-ok").textContent=ok||"";pxSave=save;pxLive=null;opn($("px"))}
 $("px").addEventListener("click",e=>{if(e.target===$("px")||e.target.closest("[data-close]"))shut($("px"))});
 $("pxf").addEventListener("input",()=>{$("px-err").textContent="";pxLive&&pxLive()});$("pxf").addEventListener("change",()=>{pxLive&&pxLive()});
@@ -941,7 +969,23 @@ function openShip(id){const o=P.orders.find(x=>x.orderId===id);if(!o)return;cons
  body+=`<p style="margin:0;font-size:12.5px;color:var(--muted)">單價出貨後就固定，之後改進貨也不會變。</p>`;
  openPX(`出貨單：${o.shop}`,sh?`已出貨 ${o.shipTime}`:"確認後扣庫存、金額固定，不能再改數量",body,sh||b.problems.length?"":"確認出貨",()=>{
   if(b.needConfirm&&!$("sh-ck").checked)return "請先勾選確認";
-  return async()=>{await call("shipOrder",{orderId:id,differenceConfirmed:!!b.needConfirm});return {msg:b.lines.length&&b.lines.every(l=>l.short)?`${o.shop}全缺貨，已結案`:`${o.shop}已出貨`,flash:`[data-sh="${CSS.escape(id)}"]`}}})}
+  return async()=>{await call("shipOrder",{orderId:id,differenceConfirmed:!!b.needConfirm});return {msg:b.lines.length&&b.lines.every(l=>l.short)?`${o.shop}全缺貨，已結案`:`${o.shop}已出貨`,flash:`[data-sh="${CSS.escape(id)}"]`}}});
+ if(sh){$("px-print").hidden=false;$("px-print").onclick=()=>printShip(o,gotOf)}}
+// v19 紙本出貨單：把這張單排成 A4，叫出列印（手機可以直接印，或存成 PDF）
+function printShip(o,gotOf){const b=o.bill,pr=o.pr||{},se=P.seller||{},sg=o.sign&&!isAutoSign(o.sign)?o.sign:null,wd="日一二三四五六"[new Date(P.date.replace(/\//g,"-")).getDay()];
+ const rows=b.lines.map(l=>{const g=gotOf(l),out=!l.allocated||l.short||l.price==null;return out?`<tr class="short"><td><span class="nm">${esc(l.name)}</span><small>缺貨，這次不出、不算錢</small></td><td class="r">${fmt(l.qty)} ${esc(l.unit)}</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>`
+  :`<tr><td><span class="nm">${esc(l.name)}</span><small>北農進價 ${fmt(l.cost)}${l.tax==="應稅"?" · 應稅":""}</small></td><td class="r">${fmt(l.qty)} ${esc(l.unit)}</td><td class="r">${g!=null?fmt(g):fmt(l.weight)}${g!=null?`<small>出貨 ${fmt(l.weight)}，退回 ${fmt(Math.round((l.weight-g)*1000)/1000)}</small>`:""}</td><td class="r">${fmt(l.price)}</td><td class="r">$${(l.amount||0).toLocaleString()}</td></tr>`}).join("");
+ const jin=b.lines.reduce((n,l)=>n+(!l.allocated||l.short?0:(gotOf(l)??(Number(l.weight)||0))),0);
+ const dl=a=>a.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd${x[2]?' class="big"':""}>${esc(x[1])}</dd>`).join("");
+ $("prt").innerHTML=`<div class="top"><div class="wm">逐春<small>CHUCHUN</small></div><div class="doc"><h1>出貨單</h1><p>單號 ${esc(o.orderId)}</p></div></div><hr class="rule"><hr class="rule2">
+<div class="meta"><dl>${dl([["客戶",o.shop,1],["統一編號",pr.vat],["公司抬頭",pr.title&&pr.title!==o.shop?pr.title:""],["送貨地址",pr.address]])}</dl><dl>${dl([["出貨日",`${md(P.date)}（${wd}）`,1],["希望送達",o.slot],["付款",pr.pay]])}</dl></div>
+<table><thead><tr><th>品項</th><th class="r">叫貨</th><th class="r">${sg?"收下":"出貨"}（台斤）</th><th class="r">單價（元／台斤）</th><th class="r">小計</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><td>合計</td><td></td><td class="r">${fmt(Math.round(jin*1000)/1000)}</td><td></td><td class="r amt">$${b.total.toLocaleString()}</td></tr>${b.taxed?`<tr class="sub"><td>其中免稅</td><td></td><td></td><td></td><td class="r">$${(b.total-b.taxed).toLocaleString()}</td></tr><tr class="sub"><td>其中應稅（含稅）</td><td></td><td></td><td></td><td class="r">$${b.taxed.toLocaleString()}</td></tr>`:""}</tfoot></table>
+<div class="note"><span>單價＝北農進價＋固定加價。北農進貨單據請在 LINE 點「出貨單」查看。</span>${sg?"":"<span>金額以簽收為準</span>"}</div>
+<div class="sign"><div>店家簽收${sg?`<b>${esc(sg.by)}　${esc(md(P.date))} ${esc(sg.time)}（手機簽名）</b>`:""}</div><div>送貨人</div></div>
+<div class="foot"><b>${esc(se.name||"逐春商行")}</b>${se.vat?`　統一編號 ${esc(se.vat)}`:""}${se.phone?`　電話 ${esc(se.phone)}`:""}</div>`;
+ document.body.classList.add("printing");const done=()=>{document.body.classList.remove("printing");removeEventListener("afterprint",done)};addEventListener("afterprint",done);
+ try{window.print()}catch(e){done();toast("這個裝置開不了列印")}}
 // 看單據／簽名（雲端硬碟檢視連結，開新分頁）
 const fileUrl=id=>String(id).indexOf("receipts/")===0?"https://uetjpclhhgndanluynmv.supabase.co/storage/v1/object/public/"+String(id).split("/").map(encodeURIComponent).join("/"):"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view";const openFile=id=>{if(String(id).indexOf("signatures/")!==0)return void window.open(fileUrl(id),"_blank","noopener");const w=window.open("about:blank","_blank");call("getImageLinks",[id],{noPage:true}).then(l=>{const u=l&&l[0]&&l[0].view;if(!u)throw new Error("no link");if(w)w.location.href=u;else location.href=u}).catch(()=>{try{w&&w.close()}catch(_){}toast("打不開這張圖，請再試一次")})};
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rcp],[data-sigf]");if(!r)return;e.preventDefault();const ids=(r.dataset.rcp||r.dataset.sigf).split(",").filter(Boolean);if(!ids.length)return toast("找不到檔案");
