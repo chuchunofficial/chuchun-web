@@ -935,9 +935,9 @@ function openShip(id){const o=P.orders.find(x=>x.orderId===id);if(!o)return;cons
   if(b.needConfirm&&!$("sh-ck").checked)return "請先通知店家數量不一樣，再勾選確認";
   return async()=>{await call("shipOrder",{orderId:id,differenceConfirmed:!!b.needConfirm});return {msg:`${o.shop}已出貨`,flash:`[data-sh="${CSS.escape(id)}"]`}}})}
 // 看單據／簽名（雲端硬碟檢視連結，開新分頁）
-const fileUrl=id=>"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view";
+const fileUrl=id=>String(id).indexOf("receipts/")===0?"https://uetjpclhhgndanluynmv.supabase.co/storage/v1/object/public/"+String(id).split("/").map(encodeURIComponent).join("/"):"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view";const openFile=id=>{if(String(id).indexOf("signatures/")!==0)return void window.open(fileUrl(id),"_blank","noopener");const w=window.open("about:blank","_blank");call("getImageLinks",[id],{noPage:true}).then(l=>{const u=l&&l[0]&&l[0].view;if(!u)throw new Error("no link");if(w)w.location.href=u;else location.href=u}).catch(()=>{try{w&&w.close()}catch(_){}toast("打不開這張圖，請再試一次")})};
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rcp],[data-sigf]");if(!r)return;e.preventDefault();const ids=(r.dataset.rcp||r.dataset.sigf).split(",").filter(Boolean);if(!ids.length)return toast("找不到檔案");
- if(ids.length===1)return void window.open(fileUrl(ids[0]),"_blank","noopener");
+ if(ids.length===1)return openFile(ids[0]);
  r.outerHTML=`<span class="fls">${ids.map((id,i)=>`<a class="ab sec" href="${esc(fileUrl(id))}" target="_blank" rel="noopener">單據 ${i+1}</a>`).join("")}</span>`});
 // 3 簽收
 // 已簽收的簽收單（理貨頁「簽收」與訂單詳情【看簽收單】共用）
