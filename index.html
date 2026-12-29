@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js">
 <script>try{fetch("https://uetjpclhhgndanluynmv.supabase.co/functions/v1/api",{method:"OPTIONS"}).catch(function(){})}catch(e){}</script>
-<meta name="cc-build" content="36140f80e215">
-<script>(function(){var B="36140f80e215",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
+<meta name="cc-build" content="c984d0ff9e7d">
+<script>(function(){var B="c984d0ff9e7d",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
 <title>逐春採購統計</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600&display=swap">
@@ -346,6 +346,8 @@ table.pkt{width:100%;border-collapse:collapse;font-size:14px}
  <section class="ac-sec" aria-labelledby="h-led"><div class="sec-h"><h2 id="h-led">這天的帳</h2></div><div id="ledger"></div></section>
  <section class="ac-sec" aria-labelledby="h-ar"><div class="sec-h"><h2 id="h-ar">收款</h2><span class="sum" id="arsum" style="margin-left:auto;font-size:13px;color:var(--sub)"></span></div>
   <table class="pkt"><thead><tr><th>店家</th><th class="r">這天</th><th class="r">還沒收</th><th></th></tr></thead><tbody id="arb"></tbody></table></section>
+ <section class="ac-sec" aria-labelledby="h-pay" id="paysec" hidden><div class="sec-h"><h2 id="h-pay">收款紀錄</h2></div>
+  <table class="pkt"><tbody id="payb"></tbody></table></section>
  <section class="ac-sec" aria-labelledby="h-left"><div class="sec-h"><h2 id="h-left">剩下的菜</h2><span style="margin-left:auto;font-size:13px;color:var(--sub)">單位：台斤 · 明天可以先用</span></div>
   <table class="pkt"><thead><tr><th>品項</th><th class="r">剩下</th><th class="r">成本</th><th></th></tr></thead><tbody id="leftb"></tbody></table></section>
 </div>
@@ -543,7 +545,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
 }
 </style>
 <section class="pur vb" aria-labelledby="h-pur">
- <div class="sec-h"><h2 id="h-pur">進貨紀錄</h2><span class="sum" id="pursum"></span></div>
+ <div class="sec-h"><h2 id="h-pur">進貨紀錄</h2><span class="sum" id="pursum"></span><button type="button" class="ab sec" id="pur-add" style="margin-left:auto"><i class="ti ti-plus" aria-hidden="true"></i>登記進貨</button></div>
  <div class="pt-wrap"><table class="pt">
   <thead><tr><th>時間</th><th>品項</th><th class="r">入庫（<span class="un">公斤</span>）</th><th class="r">貨款</th><th></th></tr></thead>
   <tbody id="purs"></tbody>
@@ -809,7 +811,7 @@ function renderBuy(){
  const P=D.purchases;
  $("pursum").innerHTML=P.length?`${P.length} 筆 · 貨款合計 <b class="num">$${P.reduce((s,r)=>s+r.cost+(r.extraCost||0),0).toLocaleString()}</b>`:"";
  $("purs").innerHTML=P.length?P.map((r,k)=>`<tr><td class="dk num">${esc(r.time)}</td><td class="m1">${esc(r.name)}${r.early?`<small style="display:block;color:var(--muted);font-size:12.5px">${esc(md(r.dealDate))} 買・算庫存</small>`:""}</td><td class="m3">入庫 ${fmt(U(r.jin))} ${UN}</td><td class="dk r num">${fmt(U(r.jin))}</td><td class="m2 r num">$${(r.cost+(r.extraCost||0)).toLocaleString()}</td><td class="m4 r"><button class="lk" data-pe="${k}">編輯</button></td></tr>`).join("")
-  :`<tr><td colspan="10"><div class="empty" style="padding:24px 0">還沒有進貨紀錄。在北農買到菜之後，按品項旁的「登記進貨」記下買了多少、多少錢</div></td></tr>`;
+  :`<tr><td colspan="10"><div class="empty" style="padding:24px 0">還沒有進貨紀錄</div></td></tr>`;
 }
 
 /* ---------- 訂單頁 ---------- */
@@ -829,7 +831,7 @@ function renderOrders(){
   const k=o.cancelled?'<span class="tag gray">已取消</span>':[o.late?'<span class="tag">截單後加單・待決定</span>':"",pn?`<span class="tag">待確認 ${pn} 樣</span>`:""].join("");
   return `<tr class="${o.cancelled?"cx":""}"><td><button class="ob" data-od="${esc(o.orderId)}"><span class="s">${esc(o.shop)}</span><span class="it">${esc(o.lines.map(lineTxt).join("、"))}</span><span class="w">${esc(o.source)} · <span class="num">${esc(o.time)}</span></span><span class="k">${k}</span><i class="ti ti-chevron-right go" aria-hidden="true"></i></button></td></tr>`}).join("")
   :`<tr><td><div class="empty">${os.length?"沒有符合的訂單":"這天還沒有店家叫菜。店家不是從 LINE@ 叫的菜，按上面的「新增訂單」"}</div></td></tr>`;
- const live=os.filter(o=>!o.cancelled);$("ofoot").textContent=live.length?`合計 ${live.length} 家店 · ${new Set(live.flatMap(o=>o.lines.map(l=>l.code||l.text))).size} 樣品項`:"";
+ const live=os.filter(o=>!o.cancelled);$("ofoot").textContent=live.length?`合計 ${new Set(live.map(o=>o.shop)).size} 家店 · ${new Set(live.flatMap(o=>o.lines.map(l=>l.code||l.text))).size} 樣品項`:"";
  if(!$("od").hidden&&odId)openOD(odId,true);
 }
 let odId=null;
@@ -837,11 +839,11 @@ function openOD(id,keep){const o=(O&&O.orders||[]).find(x=>x.orderId===id);if(!o
  const open=isOpen(O.date);$("od-t").textContent=o.shop;
  $("od-sub").textContent=`${o.source}下單 · ${o.time}${o.cancelled?" · 已取消":!o.editable?` · ${o.status}`:open?(o.source==="LINE"?" · 接單中，店家還能在 LINE 上改":" · 接單中"):" · 已截單"}`;
  const pend=pendOf(o);let h="";
- if(o.late)h+=`<div class="od-note"><b>截單後才加的單，要不要接？</b><p>已先算進採購量。不接的話會從採購量扣掉，記得回覆店家。</p><div class="m"><button type="button" class="ab ol" data-acc="${esc(o.orderId)}">接這筆</button><button type="button" class="ab ol" data-dec="${esc(o.orderId)}">不接</button></div></div>`;
+ if(o.late)h+=`<div class="od-note"><b>截單後才加的單，要不要接？</b><p>已先算進採購量。接或不接都會用 LINE 通知店家。</p><div class="m"><button type="button" class="ab ol" data-acc="${esc(o.orderId)}">接這筆</button><button type="button" class="ab ol" data-dec="${esc(o.orderId)}">不接</button></div></div>`;
  pend.forEach(l=>{h+=`<div class="od-note"><b>打電話確認：要的是哪一樣</b><p>客人原文「${esc(o.raw||l.text)}」· 品項表找不到，還沒算進採購量</p><div class="m"><button type="button" class="ab pri" data-call="${esc(o.shop)}" data-tel="${esc(o.phone)}"><i class="ti ti-phone" aria-hidden="true"></i>打電話</button><span class="then" style="font-size:13px;color:var(--sub)">問完後：</span>${l.guess?`<button type="button" class="ab ol" data-ok="${esc(l.lineId)}|${esc(l.guess.code)}">就是${esc(l.guess.name)} ${fmt(l.qty)}${esc(l.unit)}</button><button type="button" class="ab ol" data-edit="${esc(o.orderId)}">要改品項或數量</button>`:`<button type="button" class="ab ol" data-pick="${esc(l.lineId)}">選品項</button>`}</div></div>`});
  if(!o.cancelled)h+=`<div class="od-sec"><h4>送達時間</h4><div class="od-sg"><span${o.slot?"":' style="color:var(--sub)"'}>${esc(o.slot||"未指定")}</span></div></div>`;
  h+=`<div class="od-sec"><h4>叫的菜（${o.lines.length} 樣）</h4><ul class="od-lines">${o.lines.map(l=>`<li><span>${esc(l.pending?l.text:l.name)}${l.pending?' <span class="tag">待確認</span>':""}</span><span class="q num">${fmt(l.qty)} ${esc(l.unit)}</span>${l.note?`<span class="nt">備註：${esc(l.note)}</span>`:""}</li>`).join("")}</ul></div>`;
- if(o.sign)h+=`<div class="od-sec"><h4>簽收</h4><div class="od-sg"><span>${esc(o.sign.by)} · <span class="num">${esc(o.sign.time)}</span></span><button type="button" class="ab sec" data-osg="${esc(o.orderId)}">看簽收單</button></div></div>`;
+ if(o.sign)h+=isAutoSign(o.sign)?`<div class="od-sec"><h4>簽收</h4><div class="od-sg"><span>全缺貨，直接結案 · <span class="num">${esc(o.sign.time)}</span></span></div></div>`:`<div class="od-sec"><h4>簽收</h4><div class="od-sg"><span>${esc(o.sign.by)} · <span class="num">${esc(o.sign.time)}</span></span><button type="button" class="ab sec" data-osg="${esc(o.orderId)}">看簽收單</button></div></div>`;
  h+=`<div class="od-sec"><h4>修改紀錄</h4>${o.log.length?`<ul class="od-log">${o.log.map(e=>`<li><span>${esc(e.action)}${e.text?"："+esc(e.text):""}</span><span class="num">${esc(e.time)}</span></li>`).join("")}</ul>`:'<p style="margin:0;font-size:13px;color:var(--muted)">沒有修改</p>'}</div>`;
  $("od-b").innerHTML=h;
  const call=`<button type="button" class="ab" data-call="${esc(o.shop)}" data-tel="${esc(o.phone)}"><i class="ti ti-phone" aria-hidden="true"></i>打電話</button>`;
@@ -884,14 +886,14 @@ function renderPack(){const items=P.items,os=P.orders;
    return `<tr><td class="m1"><span class="nm">${esc(o.shop)}</span><span class="sb">${o.slot?esc(o.slot)+" · ":""}${o.count} 樣${b.jin?`<span class="mobqi"> · ${fmt(b.jin)} 台斤 · $${b.total.toLocaleString()}</span>`:""}${o.shipped?` · 已出貨 ${esc(o.shipTime)}`:""}${b.problems.length&&!o.shipped?` · <span class="warn">${esc(b.problems[0])}${b.problems.length>1?` 等 ${b.problems.length} 件`:""}</span>`:""}</span></td>
    <td class="r num dk">${b.jin?fmt(b.jin):"—"}</td><td class="r num dk">${b.jin?"$"+b.total.toLocaleString():"—"}</td><td class="dk">${o.shipped?`<span class="ok">已出貨 ${esc(o.shipTime)}</span>`:ready?`<span class="ok">可以出貨</span>`:`<span class="ok">還不能出貨</span>`}</td>
    <td class="act">${o.shipped?`<button class="ab sec" data-sh="${esc(o.orderId)}">查看</button>`:`<button class="ab ${ready?"pri":"ol"}" data-sh="${esc(o.orderId)}">出貨單</button>`}</td></tr>`}).join("");
-  const tt=os.filter(o=>o.shipped).reduce((s,o)=>s+o.bill.total,0);$("pkf").textContent=`${n2}/${os.length} 家已出貨${tt?` · 出貨金額 $${tt.toLocaleString()}`:""}`}
+  const tt=os.filter(o=>o.shipped).reduce((s,o)=>s+o.bill.total,0);$("pkf").textContent=`${n2}/${os.length} 張已出貨${tt?` · 出貨金額 $${tt.toLocaleString()}`:""}`}
  else{$("pkhint").textContent="送到店裡時，請店家在手機上簽名。少收的會變成退回品，晚上在對帳處理。";
   $("pkh").innerHTML=`<tr><th>店家</th><th class="r">金額</th><th>狀態</th><th></th></tr>`;
   $("pkb").innerHTML=os.filter(o=>mt([o.shop])).map(o=>{const sg=o.sign,amt=sg?sg.total:o.bill.total;
    return `<tr><td class="m1"><span class="nm">${esc(o.shop)}</span>${o.slot?`<span class="sb">${esc(o.slot)}</span>`:""}</td><td class="r num mb">${o.shipped?"$"+amt.toLocaleString():"—"}</td>
    <td class="dk">${sg?`<span class="ok"><i class="ti ti-circle-check" aria-hidden="true"></i>已簽收 · ${esc(sg.by)} ${esc(sg.time)}</span>`:o.shipped?`<span class="ok">已出貨，待簽收</span>`:`<span class="ok">還沒出貨</span>`}</td>
    <td class="act">${sg?`<button class="ab sec" data-sg="${esc(o.orderId)}">查看</button>`:o.shipped?`<button class="ab pri" data-sg="${esc(o.orderId)}">簽收</button>`:""}</td></tr>`}).join("");
-  $("pkf").textContent=`${n3}/${os.length} 家已簽收`}
+  $("pkf").textContent=`${n3}/${os.length} 張已簽收`}
 }
 $("steps").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b){pstep=+b.dataset.step;renderPack()}});
 // 共用抽屜：save 回傳錯誤字串，或回傳一個會寫入的 async 函式
@@ -927,17 +929,19 @@ const rcpTxt=r=>{const kg=r.kgEach?r.pieces*r.kgEach:(r.unit==="公斤"?r.qty:0)
  const p=r.unit==="公斤"?`每公斤 $${fmt(r.price)}（＝每台斤 $${fmt(r.price*0.6)}）`:`每${r.unit} $${fmt(r.price)}`;
  return `${q}，${p}${r.supplier?` · ${r.supplier}`:""}`};
 function openShip(id){const o=P.orders.find(x=>x.orderId===id);if(!o)return;const b=o.bill,sh=o.shipped;
- const rows=b.lines.map(l=>`<tr><td>${esc(l.name)}${l.tax==="應稅"?' <span class="tag">應稅</span>':""}<small>叫 ${fmt(l.qty)}${esc(l.unit)}</small></td><td class="num">${!l.allocated?"—":l.short?"缺貨":l.weight!=null?fmt(l.weight):"—"}</td><td class="num">${!l.short&&l.price!=null?`$${fmt(l.price)}<small>北農進價 ${fmt(l.cost)}</small>`:""}</td><td class="num">${!l.short&&l.price!=null?"$"+(l.amount||0).toLocaleString():""}</td></tr>`).join("");
- let body=`<table class="bill"><thead><tr><th>品項</th><th>出貨台斤</th><th>單價／台斤</th><th>金額</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td class="num">${fmt(b.jin)}</td><td></td><td class="num">$${b.total.toLocaleString()}</td></tr>${b.taxed?`<tr class="tx"><td>免稅</td><td></td><td></td><td class="num">$${(b.total-b.taxed).toLocaleString()}</td></tr><tr class="tx"><td>應稅（含稅）</td><td></td><td></td><td class="num">$${b.taxed.toLocaleString()}</td></tr>`:""}</tfoot></table>`;
+ const gotOf=l=>{const g=o.sign&&o.sign.lines.find(s=>s.lineId===l.lineId);return g&&g.jin<l.weight-.001?g.jin:null}; // v18：簽收少收的，寫出收下幾台斤（金額是照收下的算）
+ const gotSum=b.lines.reduce((n,l)=>n+(l.short?0:(gotOf(l)??(Number(l.weight)||0))),0);
+ const rows=b.lines.map(l=>`<tr><td>${esc(l.name)}${l.tax==="應稅"?' <span class="tag">應稅</span>':""}<small>叫 ${fmt(l.qty)}${esc(l.unit)}</small></td><td class="num">${!l.allocated?"—":l.short?"缺貨":l.weight!=null?fmt(l.weight)+(gotOf(l)!=null?`<small>收下 ${fmt(gotOf(l))}</small>`:""):"—"}</td><td class="num">${!l.short&&l.price!=null?`$${fmt(l.price)}<small>北農進價 ${fmt(l.cost)}</small>`:""}</td><td class="num">${!l.short&&l.price!=null?"$"+(l.amount||0).toLocaleString():""}</td></tr>`).join("");
+ let body=`<table class="bill"><thead><tr><th>品項</th><th>出貨台斤</th><th>單價／台斤</th><th>金額</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td class="num">${fmt(b.jin)}${gotSum<b.jin-.001?`<small>收下 ${fmt(gotSum)}</small>`:""}</td><td></td><td class="num">$${b.total.toLocaleString()}</td></tr>${b.taxed?`<tr class="tx"><td>免稅</td><td></td><td></td><td class="num">$${(b.total-b.taxed).toLocaleString()}</td></tr><tr class="tx"><td>應稅（含稅）</td><td></td><td></td><td class="num">$${b.taxed.toLocaleString()}</td></tr>`:""}</tfoot></table>`;
  if(!sh&&b.problems.length)body=`<div class="prob">還不能出貨：<ul>${b.problems.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`+body;
  if(!sh&&!b.problems.length&&isOpen(P.date))body=`<div class="prob" style="background:#FFFAEB;color:#B54708">這天還在接單（${esc(cutLabel(P.date))}截單）。現在出貨的話，這家店之後再叫的菜會另開一張追加單。</div>`+body;
- if(!sh&&!b.problems.length&&b.needConfirm)body+=`<label class="ck"><input type="checkbox" id="sh-ck">有幾樣跟店家叫的量不一樣（缺貨或差比較多），我已經通知店家</label>`;
+ if(!sh&&!b.problems.length&&b.needConfirm)body+=`<label class="ck"><input type="checkbox" id="sh-ck">數量跟店家叫的不一樣，我確認過了（缺貨會用 LINE 通知店家）</label>`;
  const rc=b.lines.filter(l=>l.allocated&&!l.short&&l.code);
  body+=`<div class="od-sec"><h4>北農進貨單據</h4><ul class="rcp">${rc.map(l=>l.lots.length?l.lots.map(r=>`<li><span class="ph"><i class="ti ti-photo" aria-hidden="true"></i></span><span>${esc(l.name)}<small>${esc(md(P.date))} ${esc(r.time)} · ${esc(rcpTxt(r))} · 單據 ${r.photos.length} 張</small></span>${r.photos.length?`<button type="button" class="ab sec" data-rcp="${esc(r.photos.join(","))}">看單據</button>`:"<span></span>"}</li>`).join(""):`<li><span class="ph"><i class="ti ti-box" aria-hidden="true"></i></span><span>${esc(l.name)}<small>用庫存出貨，進價取庫存那一批</small></span></li>`).join("")||'<li style="display:block;color:var(--muted)">沒有出貨的品項</li>'}</ul></div>`;
  body+=`<p style="margin:0;font-size:12.5px;color:var(--muted)">單價出貨後就固定，之後改進貨也不會變。</p>`;
  openPX(`出貨單：${o.shop}`,sh?`已出貨 ${o.shipTime}`:"確認後扣庫存、金額固定，不能再改數量",body,sh||b.problems.length?"":"確認出貨",()=>{
-  if(b.needConfirm&&!$("sh-ck").checked)return "請先通知店家數量不一樣，再勾選確認";
-  return async()=>{await call("shipOrder",{orderId:id,differenceConfirmed:!!b.needConfirm});return {msg:`${o.shop}已出貨`,flash:`[data-sh="${CSS.escape(id)}"]`}}})}
+  if(b.needConfirm&&!$("sh-ck").checked)return "請先勾選確認";
+  return async()=>{await call("shipOrder",{orderId:id,differenceConfirmed:!!b.needConfirm});return {msg:b.lines.length&&b.lines.every(l=>l.short)?`${o.shop}全缺貨，已結案`:`${o.shop}已出貨`,flash:`[data-sh="${CSS.escape(id)}"]`}}})}
 // 看單據／簽名（雲端硬碟檢視連結，開新分頁）
 const fileUrl=id=>String(id).indexOf("receipts/")===0?"https://uetjpclhhgndanluynmv.supabase.co/storage/v1/object/public/"+String(id).split("/").map(encodeURIComponent).join("/"):"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view";const openFile=id=>{if(String(id).indexOf("signatures/")!==0)return void window.open(fileUrl(id),"_blank","noopener");const w=window.open("about:blank","_blank");call("getImageLinks",[id],{noPage:true}).then(l=>{const u=l&&l[0]&&l[0].view;if(!u)throw new Error("no link");if(w)w.location.href=u;else location.href=u}).catch(()=>{try{w&&w.close()}catch(_){}toast("打不開這張圖，請再試一次")})};
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rcp],[data-sigf]");if(!r)return;e.preventDefault();const ids=(r.dataset.rcp||r.dataset.sigf).split(",").filter(Boolean);if(!ids.length)return toast("找不到檔案");
@@ -946,7 +950,8 @@ document.addEventListener("click",e=>{const r=e.target.closest("[data-rcp],[data
 // 3 簽收
 // 已簽收的簽收單（理貨頁「簽收」與訂單詳情【看簽收單】共用）
 const signBody=sg=>`<table class="bill"><thead><tr><th>品項</th><th>收下台斤</th><th>金額</th></tr></thead><tbody>${sg.lines.map(l=>`<tr><td>${esc(l.name)}${l.jin<l.shippedJin-.001?`<small>退回 ${fmt(l.shippedJin-l.jin)} 台斤 · ${esc(l.reason)}</small>`:""}</td><td class="num">${fmt(l.jin)}</td><td class="num">$${(l.amount||0).toLocaleString()}</td></tr>`).join("")}</tbody><tfoot><tr><td>合計</td><td></td><td class="num">$${sg.total.toLocaleString()}</td></tr></tfoot></table>${sg.sigId?`<button type="button" class="ab sec" data-sigf="${esc(sg.sigId)}" style="align-self:flex-start"><i class="ti ti-signature" aria-hidden="true"></i>看簽名</button>`:""}`;
-const openSigned=(shop,sg)=>openPX(`簽收：${shop}`,`${sg.by} 簽收 · ${sg.time}`,signBody(sg),"",null);
+const isAutoSign=sg=>sg.by==="全缺貨，不用簽收"; // v18：整張單都缺貨，出貨時系統直接結案
+const openSigned=(shop,sg)=>isAutoSign(sg)?openPX(`簽收：${shop}`,`全缺貨，直接結案 · ${sg.time}`,`<p style="margin:0;font-size:13.5px;color:var(--sub)">這張單全部缺貨，沒有出貨、不算錢，不用簽收。</p>`,"",null):openPX(`簽收：${shop}`,`${sg.by} 簽收 · ${sg.time}`,signBody(sg),"",null);
 function openSign(id){const o=P.orders.find(x=>x.orderId===id);if(!o)return;const sg=o.sign;
  if(sg){openSigned(o.shop,sg);return}
  const L=o.bill.lines.filter(l=>!l.short&&l.weight>0);
@@ -987,7 +992,7 @@ function renderAcc(){const x=A,qq=q.trim(),mt=t=>!qq||t.some(v=>String(v).includ
  // 這天的帳
  const L=x.ledger;
  if(!x.orderCount)$("ledger").innerHTML=`<div class="ac-wait">這天沒有出貨</div>`;
- else if(!L)$("ledger").innerHTML=`<div class="ac-wait">還有 ${x.orderCount-x.signedCount} 家沒簽收（${x.signedCount}/${x.orderCount}），全部簽收後這裡才會算出這天的帳。</div>`;
+ else if(!L)$("ledger").innerHTML=`<div class="ac-wait">還有 ${x.orderCount-x.signedCount} 張單沒簽收（${x.signedCount}/${x.orderCount}），全部簽收後這裡才會算出這天的帳。</div>`;
  else{const rows=[["簽收金額",L.sales,`${L.stores} 家店簽收，店家要付的錢`],["其中固定加價",L.fee,"收下的台斤 × 各品項固定加價，扣掉耗損前你賺的"],["耗損",-L.loss,"修整、報廢掉的菜的進價"],["固定加價扣掉耗損",L.net,"這天實際賺的",1],["進貨付給北農",L.bought,"這天的貨款合計（剩下的菜明天還能用，不全算這天的成本）"]];
   $("ledger").innerHTML=`<ul class="ledger">${rows.map(([l,v,h,t])=>`<li class="${t?"tot":""}"><span class="l">${l}</span><span class="v num">${v<0?"−":""}$${Math.round(Math.abs(v)).toLocaleString()}</span><span class="h">${h}</span></li>`).join("")}</ul>`}
  // 收款
@@ -996,6 +1001,9 @@ function renderAcc(){const x=A,qq=q.trim(),mt=t=>!qq||t.some(v=>String(v).includ
   return `<tr><td class="m1"><span class="nm">${esc(r.name)}</span><span class="sb">${r.due?`${n} 筆沒收，最早 ${esc(md(oldest))}`:"都收齊了"}</span><span class="sb mobq num">還沒收 $${r.due.toLocaleString()}</span></td><td class="r num dk">${r.today!=null?"$"+r.today.toLocaleString():r.todayStatus?esc(r.todayStatus):"—"}</td><td class="r num dk">${r.due?"$"+r.due.toLocaleString():"—"}</td>
   <td class="act">${r.due?`<button class="ab ol" data-pay="${esc(r.storeKey)}">記收款</button>`:""}</td></tr>`}).join(""):`<tr><td><div class="empty">沒有要收的錢</div></td></tr>`;
  $("arsum").textContent=x.unpaidTotal?`全部還沒收 $${x.unpaidTotal.toLocaleString()}`:"";
+ // v18 收款紀錄（最近 20 筆）
+ const PY=(x.payments||[]).filter(p=>mt([p.name]));$("paysec").hidden=!PY.length;
+ $("payb").innerHTML=PY.map(p=>`<tr><td class="m1"><span class="nm">${esc(p.name)}</span><span class="sb">${esc(md(p.date))} · ${esc(p.method||"")}${p.off?` · 抹零 $${p.off.toLocaleString()}`:""}</span></td><td class="r num">$${p.amount.toLocaleString()}</td></tr>`).join("");
  // 剩下的菜
  const lf=x.leftovers.filter(l=>mt([l.name]));
  $("leftb").innerHTML=lf.length?lf.map(l=>`<tr><td class="m1"><span class="nm">${esc(l.name)}</span><span class="sb mobq num">剩 ${fmt(l.jin)} 台斤 · 成本約 $${l.cost.toLocaleString()}</span></td><td class="r num dk">${fmt(l.jin)}</td><td class="r num dk">$${l.cost.toLocaleString()}</td><td class="act"><button class="ab sec" data-loss="${esc(l.code)}">報廢</button></td></tr>`).join(""):`<tr><td><div class="empty">沒有剩下的菜</div></td></tr>`;
@@ -1042,7 +1050,7 @@ function openLoss(code){const l=A.leftovers.find(z=>z.code===code);if(!l)return;
 const STEPS=[["接單","ord"],["採購","buy"],["理貨","pk"],["出貨簽收","pk"],["對帳","ac"]];
 const dn=d=>d.rel===0?"今天":d.rel===1?"明天":md(d.date);
 function dayFlow(d){const open=isOpen(d.date),n=d.orderCount;
- const st=[[!open,open?`接單中 · ${n} 家`:`${n} 家已截單`],
+ const st=[[!open,open?`接單中 · ${d.storeCount??n} 家`:`${d.storeCount??n} 家已截單`],
   [d.itemCount>0&&!d.buy.length,d.itemCount?(d.buy.length?`還要買 ${d.buy.length} 樣`:"買齊了"):"沒有要買的"],
   [d.pack.total>0&&d.pack.done===d.pack.total,d.pack.total?`分好 ${d.pack.done}/${d.pack.total} 樣`:"—"],
   [n>0&&d.ship.signed===n,n?(d.ship.signed===n?"全部簽收":`出貨 ${d.ship.shipped}/${n} · 簽收 ${d.ship.signed}/${n}`):"—"],
@@ -1280,6 +1288,7 @@ $("pf").addEventListener("submit",async e=>{e.preventDefault();if(F("save").disa
   await load(curDate(),(r?`已更新${name}的進貨`:`已登記${name} ${fmt3(kg)} 公斤`+(D.date!==D.today?"（今天買的，這頁算庫存）":""))+(bad?`；${bad} 張照片沒上傳成功，請在編輯裡重新加`:""));
  }catch(x){F("err").textContent=errMsg(x);setBusy(F("save"),false,r?"儲存修改":"登記並入庫")}
 });
+$("pur-add").addEventListener("click",()=>{if(D)openForm((D.items[0]||D.products[0]||{}).code)}); // v18：沒人叫的菜、多買備貨也能登記（表單裡選品項）
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy],[data-pe]");if(!b||!D)return;if(b.dataset.buy)openForm(b.dataset.buy);else openForm(null,+b.dataset.pe)});
 
 
@@ -1310,7 +1319,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-call],[dat
   ask(`「${p.text}」是哪一樣？`,`${p.shop} 叫 ${fmt(p.qty)}${p.unit}。選好後會算進採購量。`,"確定",code=>act("confirmPendingLine",{lineId:p.lineId,code},`已記錄：${p.shop}要的是${(PR().find(x=>x.code===code)||{}).name||""}`),{options:opts})}
  else if(b.dataset.acc){const r=lateInfo(b.dataset.acc);act("confirmLateOrder",{orderId:b.dataset.acc},`已接${r?r.shop:""}的加單`)}
  else if(b.dataset.dec){const r=lateInfo(b.dataset.dec);if(!r)return;
-  ask(`不接${r.shop}的加單？`,`${r.lines.map(l=>l.name+" "+fmt(l.qty)+l.unit).join("、")} 會從採購量扣掉。記得回覆店家這次無法出貨。`,"不接",()=>act("cancelOrder",{orderId:r.orderId,reason:"截單後不接"},`已不接${r.shop}的加單`),{danger:true})}
+  ask(`不接${r.shop}的加單？`,`${r.lines.map(l=>l.name+" "+fmt(l.qty)+l.unit).join("、")} 會從採購量扣掉，並用 LINE 通知店家。`,"不接",()=>act("cancelOrder",{orderId:r.orderId,reason:"截單後不接"},`已不接${r.shop}的加單`),{danger:true})}
 });
 
 /* ---------- 新增／修改訂單（照樣板 #of） ---------- */
