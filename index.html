@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js">
 <script>try{fetch("https://uetjpclhhgndanluynmv.supabase.co/functions/v1/api",{method:"OPTIONS"}).catch(function(){})}catch(e){}</script>
-<meta name="cc-build" content="d0513a70bce1">
-<script>(function(){var B="d0513a70bce1",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
+<meta name="cc-build" content="36140f80e215">
+<script>(function(){var B="36140f80e215",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
 <title>逐春採購統計</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600&display=swap">
@@ -416,13 +416,13 @@ table.pkt{width:100%;border-collapse:collapse;font-size:14px}
 </style>
 <div class="vi">
  <div class="it-h"><h1>品項</h1><span class="n" id="it-n"></span><button class="ab" id="it-new"><i class="ti ti-plus" aria-hidden="true"></i>新增品項</button></div>
- <div class="feebar"><span class="t">服務費（每台斤，客人看不到）</span><span id="feeview"></span><button class="ab sec" id="fee-edit">修改</button></div>
+ <div class="feebar"><span class="t">固定加價（每台斤）</span><span id="feeview"></span><button class="ab sec" id="fee-edit">修改</button></div>
  <div class="flt" id="iflt" role="group" aria-label="篩選">
   <button class="pl" data-i="all">全部<span class="cnt num" id="ic-all"></span></button>
   <button class="pl" data-i="tst" id="if-tst">換算待實測<span class="cnt num" id="ic-tst"></span></button>
   <button class="pl" data-i="ps" id="if-ps">暫停<span class="cnt num" id="ic-ps"></span></button>
  </div>
- <table class="pkt"><thead><tr><th>品項</th><th>服務費</th><th>叫菜可用的單位（約幾台斤）</th><th></th></tr></thead><tbody id="itb"><tr><td><div class="empty">讀取中…</div></td></tr></tbody></table>
+ <table class="pkt"><thead><tr><th>品項</th><th>固定加價</th><th>叫菜可用的單位（約幾台斤）</th><th></th></tr></thead><tbody id="itb"><tr><td><div class="empty">讀取中…</div></td></tr></tbody></table>
 </div>
 <style>
 /* ===== 客戶頁 #stores（D 12/16，照設計樣板 CSS；.mlinks 正式檔已有）===== */
@@ -988,7 +988,7 @@ function renderAcc(){const x=A,qq=q.trim(),mt=t=>!qq||t.some(v=>String(v).includ
  const L=x.ledger;
  if(!x.orderCount)$("ledger").innerHTML=`<div class="ac-wait">這天沒有出貨</div>`;
  else if(!L)$("ledger").innerHTML=`<div class="ac-wait">還有 ${x.orderCount-x.signedCount} 家沒簽收（${x.signedCount}/${x.orderCount}），全部簽收後這裡才會算出這天的帳。</div>`;
- else{const rows=[["簽收金額",L.sales,`${L.stores} 家店簽收，店家要付的錢`],["其中服務費",L.fee,"收下的台斤 × 各品項服務費，扣掉耗損前你賺的"],["耗損",-L.loss,"修整、報廢掉的菜的進價"],["服務費扣掉耗損",L.net,"這天實際賺的",1],["進貨付給北農",L.bought,"這天的貨款合計（剩下的菜明天還能用，不全算這天的成本）"]];
+ else{const rows=[["簽收金額",L.sales,`${L.stores} 家店簽收，店家要付的錢`],["其中固定加價",L.fee,"收下的台斤 × 各品項固定加價，扣掉耗損前你賺的"],["耗損",-L.loss,"修整、報廢掉的菜的進價"],["固定加價扣掉耗損",L.net,"這天實際賺的",1],["進貨付給北農",L.bought,"這天的貨款合計（剩下的菜明天還能用，不全算這天的成本）"]];
   $("ledger").innerHTML=`<ul class="ledger">${rows.map(([l,v,h,t])=>`<li class="${t?"tot":""}"><span class="l">${l}</span><span class="v num">${v<0?"−":""}$${Math.round(Math.abs(v)).toLocaleString()}</span><span class="h">${h}</span></li>`).join("")}</ul>`}
  // 收款
  const R=x.receivables.filter(r=>mt([r.name]));
@@ -1109,14 +1109,14 @@ function renderItems(){const qq=q.trim(),all=I.items,FEE=I.fees;
  $("feeview").innerHTML=["A","B","C"].map(g=>`<span>${g} ${GNAME[g]} <b class="num">$${FEE[g]??"—"}</b></span>`).join("");
  const show=all.filter(i=>(!qq||i.name.includes(qq)||i.alias.includes(qq))&&(iflt==="all"||(iflt==="tst"?isT(i):isP(i))));
  $("itb").innerHTML=show.length?show.map(i=>{const g=i.grade;const chips=i.units.map(u=>`<span class="uchip${u.test?" tst":""}">${esc(u.unit)}${u.unit==="斤"?"":`<small class="num">≈${u.jin==null?"?":f2(u.jin)}${u.test?" 待實測":""}</small>`}</span>`).join("");
-  return `<tr class="${isP(i)?"ps":""}"><td class="m1"><span class="nm">${esc(i.name)}${i.tax==="應稅"?' <span class="tag">應稅</span>':""}${isP(i)?' <span class="tag gray">暫停</span>':""}</span>${i.alias?`<span class="sb">也叫：${esc(i.alias)}</span>`:""}<span class="sb mobq"><span class="gr">服務費 ${esc(g)||"未設定"}${g?` · $${esc(FEE[g]??"—")}`:""}</span></span><div class="uchips mobq" style="margin-top:6px">${chips}</div></td>
+  return `<tr class="${isP(i)?"ps":""}"><td class="m1"><span class="nm">${esc(i.name)}${i.tax==="應稅"?' <span class="tag">應稅</span>':""}${isP(i)?' <span class="tag gray">暫停</span>':""}</span>${i.alias?`<span class="sb">也叫：${esc(i.alias)}</span>`:""}<span class="sb mobq"><span class="gr">固定加價 ${esc(g)||"未設定"}${g?` · $${esc(FEE[g]??"—")}`:""}</span></span><div class="uchips mobq" style="margin-top:6px">${chips}</div></td>
   <td class="dk"><span class="gr">${g?`${esc(g)} ${GNAME[g]||""}<small class="num">$${esc(FEE[g]??"—")}</small>`:"未設定"}</span></td><td class="dk"><div class="uchips">${chips}</div></td><td class="act"><button class="ab sec" data-item="${esc(i.code)}">修改</button></td></tr>`}).join(""):`<tr><td><div class="empty">沒有符合的品項</div></td></tr>`}
 $("iflt").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){iflt=b.dataset.i;renderItems()}});
 function urow(u="",j="",t=false,fixed=false,code=""){const sg=((I.stats||{})[code]||{})[u];return `<div class="urow" data-fixed="${fixed?1:""}">${fixed?`<span>斤</span><span class="lock">1 台斤（固定）</span><span></span><span></span>`:`<input class="u-u" placeholder="單位，例如：把" value="${esc(u)}" aria-label="單位"><div class="inl"><span>約</span><input class="u-j" inputmode="decimal" value="${j===""||j==null?"":f2(j)}" aria-label="約幾台斤"><span>台斤</span></div><label class="tk"><input type="checkbox" class="u-t"${t?" checked":""}>待實測</label><button type="button" class="rm" aria-label="刪掉這個單位"><i class="ti ti-x" aria-hidden="true"></i></button>${sg?`<p class="uhint">實際出貨平均 1 ${esc(u)} ≈ ${f2(sg.avg)} 台斤（${sg.n} 次）<button type="button" data-sugg="${sg.avg}">套用</button></p>`:""}`}</div>`}
 function openItem(code){const it=code?I.items.find(x=>x.code===code):null;if(code&&!it)return;const g=it?(it.grade||"A"):"A",FEE=I.fees;
  const body=`<label>品名<input id="i-name" value="${esc(it?it.name:"")}" placeholder="例如：空心菜"></label>
  <label>客人也會叫<input id="i-al" value="${esc(it?it.alias:"")}" placeholder="用頓號分開，例如：高麗、包心菜"></label>
- <div><div style="font-size:13px;color:var(--sub);margin-bottom:6px">服務費（每台斤）</div><div class="seg">${["A","B","C"].map(x=>`<label><input type="radio" name="i-g" value="${x}"${x===g?" checked":""}>${x} ${GNAME[x]} · $${FEE[x]}</label>`).join("")}</div></div>
+ <div><div style="font-size:13px;color:var(--sub);margin-bottom:6px">固定加價（每台斤）</div><div class="seg">${["A","B","C"].map(x=>`<label><input type="radio" name="i-g" value="${x}"${x===g?" checked":""}>${x} ${GNAME[x]} · $${FEE[x]}</label>`).join("")}</div></div>
  <div><div style="font-size:13px;color:var(--sub);margin-bottom:6px">發票</div><div class="seg">${["免稅","應稅"].map(x=>`<label><input type="radio" name="i-tx" value="${x}"${x===((it&&it.tax)||"免稅")?" checked":""}>${x}</label>`).join("")}</div></div>
  <div><div style="font-size:13px;color:var(--sub);margin-bottom:2px">叫菜可用的單位</div><div id="i-units">${(it?it.units:[{unit:"斤",jin:1}]).map(u=>urow(u.unit,u.jin,u.test,u.unit==="斤",code)).join("")}</div>
  <button type="button" class="add" id="i-addu" style="margin-top:10px"><i class="ti ti-plus" aria-hidden="true"></i>加一個單位</button></div>
@@ -1132,9 +1132,9 @@ function openItem(code){const it=code?I.items.find(x=>x.code===code):null;if(cod
    return {msg:it?`已更新${nm}`:`已新增${nm}`,flash:`[data-item="${CSS.escape(r.code)}"]`}}});
  const box=$("i-units");$("i-addu").onclick=()=>{box.insertAdjacentHTML("beforeend",urow());box.lastElementChild.querySelector("input").focus()};
  box.addEventListener("click",e=>{const rm=e.target.closest(".rm");if(rm){rm.closest(".urow").remove();return}const sg=e.target.closest("[data-sugg]");if(sg){const r=sg.closest(".urow");r.querySelector(".u-j").value=sg.dataset.sugg;r.querySelector(".u-t").checked=false;sg.parentElement.remove()}})}
-function openFee(){const FEE=I.fees;openPX("修改服務費","每台斤加在當天進價上。改了之後，之後出貨的單才用新價錢；已出貨的不變。",`<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${["A","B","C"].map(g=>`<label>${g} ${GNAME[g]}<div class="inl"><span>$</span><input class="w" data-fee="${g}" inputmode="decimal" value="${FEE[g]??""}"></div></label>`).join("")}</div>`,"儲存",()=>{
+function openFee(){const FEE=I.fees;openPX("修改固定加價","每台斤加在當天進價上。改了之後，之後出貨的單才用新價錢；已出貨的不變。",`<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${["A","B","C"].map(g=>`<label>${g} ${GNAME[g]}<div class="inl"><span>$</span><input class="w" data-fee="${g}" inputmode="decimal" value="${FEE[g]??""}"></div></label>`).join("")}</div>`,"儲存",()=>{
   const v={};for(const el of $("px-b").querySelectorAll("[data-fee]")){const n=num(el.value);if(isNaN(n)||n<0)return `請填 ${el.dataset.fee} 的金額`;v[el.dataset.fee]=n}
-  return async()=>{await call("saveFees",v);return {msg:"已更新服務費",flash:"#feeview"}}})}
+  return async()=>{await call("saveFees",v);return {msg:"已更新固定加價",flash:"#feeview"}}})}
 $("it-new").onclick=()=>{if(I)openItem(null)};$("fee-edit").onclick=()=>{if(I)openFee()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-item]");if(b&&I)openItem(b.dataset.item)});
 
