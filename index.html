@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js">
 <script>try{fetch("https://uetjpclhhgndanluynmv.supabase.co/functions/v1/api",{method:"OPTIONS"}).catch(function(){})}catch(e){}</script>
-<meta name="cc-build" content="fe8fed2965f3">
-<script>(function(){var B="fe8fed2965f3",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
+<meta name="cc-build" content="4b0530004144">
+<script>(function(){var B="4b0530004144",K="cc-upd",pill;function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}function show(v){if(pill||!document.body)return;pill=document.createElement("button");pill.type="button";pill.id="cc-upd";pill.textContent="有新版・點這裡更新";pill.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99998;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2563eb;color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,\"PingFang TC\",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";pill.onclick=function(){pill.disabled=true;go(v)};document.body.appendChild(pill)}function chk(first){fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="cc-build" content="([0-9a-f]{12})">/.exec(t||"");if(!m||m[1]===B)return;var v=m[1];if(first){var ok=false;try{if(sessionStorage.getItem(K)!==v){sessionStorage.setItem(K,v);ok=true}}catch(e){}if(ok)return go(v)}if(document.body)show(v);else document.addEventListener("DOMContentLoaded",function(){show(v)})}).catch(function(){})}chk(true);var last=Date.now();function again(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();chk(false)}}document.addEventListener("visibilitychange",again);setInterval(again,600000)})();</script>
 <title>逐春採購統計</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600&display=swap">
@@ -140,7 +140,7 @@ main{margin-left:232px;min-height:100%}
   <a href="#home" data-v="home"><i class="ti ti-home" aria-hidden="true"></i>首頁</a>
   <a href="#orders" data-v="ord"><i class="ti ti-file-text" aria-hidden="true"></i>訂單</a>
   <a href="#buy" data-v="buy"><i class="ti ti-basket" aria-hidden="true"></i>採購</a>
-  <a href="#packing" data-v="pk"><i class="ti ti-box" aria-hidden="true"></i>理貨出貨</a>
+  <a href="#packing" data-v="pk"><i class="ti ti-box" aria-hidden="true"></i>出貨</a>
   <a href="#accounts" data-v="ac"><i class="ti ti-receipt" aria-hidden="true"></i>對帳</a>
   <hr>
   <a href="#stores" data-v="st"><i class="ti ti-building-store" aria-hidden="true"></i>客戶</a>
@@ -349,7 +349,7 @@ table.pkt{width:100%;border-collapse:collapse;font-size:14px}
 .sigbar button{color:var(--sub);font-size:13px}
 </style>
 <section class="vp" aria-labelledby="h-pk">
- <h2 id="h-pk" class="sr" style="position:absolute;left:-9999px">理貨出貨</h2>
+ <h2 id="h-pk" class="sr" style="position:absolute;left:-9999px">出貨</h2>
  <div class="steps" id="steps" role="group" aria-label="步驟">
   <button data-step="1"><span class="sn">1</span>分貨<span class="pc num" id="pc1"></span></button>
   <button data-step="2"><span class="sn">2</span>出貨<span class="pc num" id="pc2"></span></button>
@@ -873,7 +873,7 @@ function openOD(id,keep){const o=(O&&O.orders||[]).find(x=>x.orderId===id);if(!o
  const pend=pendOf(o);let h="";
  if(o.late)h+=`<div class="od-note"><b>截單後才加的單，要不要接？</b><p>已先算進採購量。接或不接都會用 LINE 通知店家。</p><div class="m"><button type="button" class="ab ol" data-acc="${esc(o.orderId)}">接這筆</button><button type="button" class="ab ol" data-dec="${esc(o.orderId)}">不接</button></div></div>`;
  pend.forEach(l=>{h+=`<div class="od-note"><b>打電話確認：要的是哪一樣</b><p>客人原文「${esc(o.raw||l.text)}」· 品項表找不到，還沒算進採購量</p><div class="m"><button type="button" class="ab pri" data-call="${esc(o.shop)}" data-tel="${esc(o.phone)}"><i class="ti ti-phone" aria-hidden="true"></i>打電話</button><span class="then" style="font-size:13px;color:var(--sub)">問完後：</span>${l.guess?`<button type="button" class="ab ol" data-ok="${esc(l.lineId)}|${esc(l.guess.code)}">就是${esc(l.guess.name)} ${fmt(l.qty)}${esc(l.unit)}</button><button type="button" class="ab ol" data-edit="${esc(o.orderId)}">要改品項或數量</button>`:`<button type="button" class="ab ol" data-pick="${esc(l.lineId)}">選品項</button>`}</div></div>`});
- if(!o.cancelled)h+=`<div class="od-sec"><h4>送達時間</h4><div class="od-sg"><span${o.slot?"":' style="color:var(--sub)"'}>${esc(o.slot||"未指定")}</span></div></div>`;
+ if(!o.cancelled)h+=`<div class="od-sec"><h4>希望送達</h4><div class="od-sg"><span${o.slot?"":' style="color:var(--sub)"'}>${esc(o.slot||"未指定")}</span></div></div>`;
  h+=`<div class="od-sec"><h4>叫的菜（${o.lines.length} 樣）</h4><ul class="od-lines">${o.lines.map(l=>`<li><span>${esc(l.pending?l.text:l.name)}${l.pending?' <span class="tag">待確認</span>':""}</span><span class="q num">${fmt(l.qty)} ${esc(l.unit)}</span>${l.note?`<span class="nt">備註：${esc(l.note)}</span>`:""}</li>`).join("")}</ul></div>`;
  if(o.sign)h+=isAutoSign(o.sign)?`<div class="od-sec"><h4>簽收</h4><div class="od-sg"><span>全缺貨，直接結案 · <span class="num">${esc(o.sign.time)}</span></span></div></div>`:`<div class="od-sec"><h4>簽收</h4><div class="od-sg"><span>${esc(o.sign.by)} · <span class="num">${esc(o.sign.time)}</span></span><button type="button" class="ab sec" data-osg="${esc(o.orderId)}">看簽收單</button></div></div>`;
  h+=`<div class="od-sec"><h4>修改紀錄</h4>${o.log.length?`<ul class="od-log">${o.log.map(e=>`<li><span>${esc(e.action)}${e.text?"："+esc(e.text):""}</span><span class="num">${esc(e.time)}</span></li>`).join("")}</ul>`:'<p style="margin:0;font-size:13px;color:var(--muted)">沒有修改</p>'}</div>`;
